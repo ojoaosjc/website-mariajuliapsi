@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agendar sessão | Maria Julia Rabelo, Psicóloga</title>
+  <meta name="description" content="Informe seus dias e períodos de preferência e siga para o WhatsApp com a mensagem pronta. O envio não é uma confirmação de horário.">
+  <meta name="theme-color" content="#FBF8F4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-agendar">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Maria Julia Rabelo, Psicóloga, CRP 06/208261 – página inicial">
+        <img class="brand-logo" src="assets/logo-borboleta.png" alt="" width="252" height="228">
+        <span class="brand-text"><span class="brand-name">Maria Julia Rabelo</span>
+        <span class="brand-sub">Psicóloga · CRP 06/208261</span></span>
+      </a>
+      <a class="back-link" href="index.html">Voltar ao site</a>
+    </div>
+  </header>
+
+  <main id="conteudo" class="form-page">
+    <div class="container form-wrap">
+      <h1>Vamos encontrar um bom momento para começar.</h1>
+      <p class="form-lead">Conte quais dias e períodos funcionam melhor para você. Vamos montar uma mensagem e abrir o WhatsApp da Maria Julia para você enviar.</p>
+
+      <noscript>
+        <div class="nojs">
+          <p>Para montar a mensagem automaticamente, ative o JavaScript do navegador. Se preferir, você pode falar direto pelo WhatsApp.</p>
+          <a class="btn" href="https://wa.me/5512997953555?text=Ol%C3%A1%2C%20Maria%20Julia!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20psicoterapia%20online." target="_blank" rel="noopener noreferrer">Conversar pelo WhatsApp</a>
+        </div>
+      </noscript>
+
+      <div id="agendar-app" hidden>
+        <form id="agendar-form" novalidate>
+          <section class="block" aria-labelledby="b1">
+            <h2 id="b1"><span class="block-num" aria-hidden="true">1</span>Sobre você</h2>
+
+            <div class="field">
+              <label for="nome">Como você gostaria de ser chamado(a)? <span class="req">Obrigatório</span></label>
+              <input type="text" id="nome" name="nome" maxlength="60" autocomplete="given-name" aria-describedby="err-nome">
+              <p class="error" id="err-nome" hidden></p>
+            </div>
+
+            <fieldset class="field" id="fs-idade" aria-describedby="err-idade">
+              <legend>Qual é a sua idade? <span class="req">Obrigatório</span></legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="idade" value="adulto"><span class="choice-box"><svg class="tick" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8.6"/><path d="M5.8 10.4l2.9 2.9 5.5-6.1"/></svg><span>Tenho 18 anos ou mais</span></span></label>
+                <label class="choice"><input type="radio" name="idade" value="menor"><span class="choice-box"><svg class="tick" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8.6"/><path d="M5.8 10.4l2.9 2.9 5.5-6.1"/></svg><span>Tenho menos de 18 anos</span></span></label>
+              </div>
+              <p class="error" id="err-idade" hidden></p>
+              <div id="minor-note" class="note" aria-live="polite" hidden>
+                <p>Para o acompanhamento, é necessária a autorização de pelo menos um responsável legal. Se puder, faça este contato junto com essa pessoa.</p>
+              </div>
+            </fieldset>
+          </section>
+
+          <fieldset class="block" id="fs-dias" aria-describedby="hint-dias err-dias">
+            <legend><span class="block-num" aria-hidden="true">2</span>Melhores dias <span class="req">Obrigatório</span></legend>
+            <p class="hint" id="hint-dias">Pode marcar mais de um.</p>
+            <div class="choices" id="days-list"></div>
+            <p class="error" id="err-dias" hidden></p>
+          </fieldset>
+
+          <fieldset class="block" id="fs-periodos" aria-describedby="hint-periodos err-periodos">
+            <legend><span class="block-num" aria-hidden="true">3</span>Melhor período <span class="req">Obrigatório</span></legend>
+            <p class="hint" id="hint-periodos">Pode marcar mais de um.</p>
+            <div class="choices" id="periods-list"></div>
+            <p class="error" id="err-periodos" hidden></p>
+          </fieldset>
+
+          <section class="summary" aria-labelledby="resumo-titulo">
+            <h2 id="resumo-titulo">Seu pedido</h2>
+            <dl>
+              <div><dt>Nome</dt><dd id="s-nome"></dd></div>
+              <div><dt>Idade</dt><dd id="s-idade"></dd></div>
+              <div><dt>Melhores dias</dt><dd id="s-dias"></dd></div>
+              <div><dt>Melhor período</dt><dd id="s-periodos"></dd></div>
+            </dl>
+          </section>
+
+          <div class="submit-area">
+            <button class="btn btn-block" type="submit"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.6 21.5l4.9-1.3A9.4 9.4 0 1 0 12 2.5zm0 1.8a7.6 7.6 0 1 1-3.9 14.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.6 7.6 0 0 1 12 4.3zM8.9 7.8c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.2.9 2.6.7 3.1.7.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3l-1.6-.8c-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.7-.7-1.2-1.5-1.4-1.8-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.7-1.7c-.2-.4-.4-.4-.6-.4z"/></svg>Enviar mensagem pelo WhatsApp</button>
+            <p class="small form-note-desktop">Você será direcionado ao WhatsApp para enviar sua mensagem à Maria Julia. Ela poderá responder para conversar sobre os horários disponíveis, valores e próximos passos.</p>
+            <p class="small fine form-note-desktop">O envio da mensagem não representa uma confirmação de horário.</p>
+            <p class="small form-note-mobile">Você será direcionado ao WhatsApp da Maria Júlia para combinar horários, valores e próximos passos. O envio não representa uma confirmação de horário.</p>
+
+            <div id="after-send" class="after-send" role="status" hidden>
+              <p>A mensagem já está pronta no WhatsApp. Falta só um passo: toque em enviar por lá.</p>
+              <a id="reopen" href="#" target="_blank" rel="noopener noreferrer">Abrir o WhatsApp novamente</a>
+            </div>
+
+            <p class="small privacy form-note-desktop">Este site não guarda suas respostas. Elas são usadas apenas para montar a mensagem, que só é enviada se você tocar em enviar no WhatsApp. Não é preciso contar detalhes sobre o que você está vivendo.</p>
+            <p class="small privacy form-note-mobile">Suas respostas não são armazenadas pelo site. A mensagem só será enviada quando você confirmar pelo WhatsApp.</p>
+            <p class="direct"><a href="https://wa.me/5512997953555?text=Ol%C3%A1%2C%20Maria%20Julia!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20psicoterapia%20online." data-whatsapp target="_blank" rel="noopener noreferrer">Prefiro conversar direto pelo WhatsApp</a></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="foot-row foot-main">
+        <p class="foot-id"><img class="foot-logo" src="assets/logo-borboleta.png" alt="" width="252" height="228" loading="lazy"><span class="foot-name">Maria Julia Rabelo</span> <span class="foot-crp">Psicóloga · CRP 06/208261</span></p>
+        <nav class="foot-nav" aria-label="Seções do site">
+          <ul>
+            <li><a href="index.html#para-voce">Para você</a></li>
+            <li><a href="index.html#sobre">Sobre</a></li>
+            <li><a href="index.html#como-funciona">Como funciona</a></li>
+            <li><a href="index.html#duvidas">Dúvidas</a></li>
+            <li><a href="agendar.html">Agendar sessão</a></li>
+          </ul>
+        </nav>
+        <ul class="foot-contact" aria-label="Contatos">
+          <li><a href="https://wa.me/5512997953555?text=Ol%C3%A1%2C%20Maria%20Julia!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20psicoterapia%20online." data-whatsapp target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+          <li><a href="mailto:mariajuliarabelopsi@gmail.com">E-mail</a></li>
+          <li><a href="https://www.instagram.com/mariajuliarabelopsi/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        </ul>
+      </div>
+      <div class="foot-row foot-legal">
+        <p class="foot-copy">© <span data-year>2026</span> Maria Julia Rabelo Pinto</p>
+        <p class="foot-help">Precisa de ajuda agora? <span class="nb">CVV <a href="tel:188">188</a></span> · <span class="nb">Emergência: SAMU <a href="tel:192">192</a></span></p>
+        <p class="foot-credit">Desenvolvido por <a href="https://www.instagram.com/jvv_nog/" target="_blank" rel="noopener noreferrer">João Araújo</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/5512997953555?text=Ol%C3%A1%2C%20Maria%20Julia!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20psicoterapia%20online." data-whatsapp target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </a>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/agendar.js"></script>
+</body>
+</html>
